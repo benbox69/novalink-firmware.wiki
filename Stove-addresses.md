@@ -80,6 +80,8 @@ Reports and external sources, not checked by us.
 |---|---|---|
 | Extraflame Comfort Idro | power level at EEPROM 0x60 with offset 136, RAM copy at 0x37 | [esphome/esphome#22915](https://github.com/esphome/esphome/pull/22915) |
 | Extraflame Preziosa | fumes temperature at RAM 0x02 | [esphome/esphome#12470](https://github.com/esphome/esphome/pull/12470) |
+| IDRO ITALIA, X100 EVO Acqua (Navel, Agua IoT addresses) | 33022 (0x80FE, taken as EEPROM 0xFE) seems to be a flue temperature offset: 36 retained on this stove after measurements, 26 reported on another stove; our air stove holds 48. 33023 reads 38, as ours | [novalink-hardware#1](https://github.com/benbox69/novalink-hardware/issues/1) |
+| Same, through the Navel 2.0 | **warning**: a 16-bit write (`BitData=16`) to an 8-bit register also writes 0x00 to the next address; a clock sync to 33021 (0x80FD) erased 33022 | [novalink-hardware#1](https://github.com/benbox69/novalink-hardware/issues/1) |
 
 ## Alarms on the X100 EVO (2026-11-24, stove in state 9, out of pellets)
 

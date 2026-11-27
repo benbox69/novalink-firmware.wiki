@@ -81,6 +81,8 @@ Témoignages et sources externes, non vérifiés par nous.
 |---|---|---|
 | Extraflame Comfort Idro | niveau de puissance en EEPROM 0x60 avec un décalage de 136, copie en RAM 0x37 | [esphome/esphome#22915](https://github.com/esphome/esphome/pull/22915) |
 | Extraflame Preziosa | température des fumées en RAM 0x02 | [esphome/esphome#12470](https://github.com/esphome/esphome/pull/12470) |
+| IDRO ITALIA, X100 EVO Acqua (Navel, adresses Agua IoT) | 33022 (0x80FE, supposée être l'EEPROM 0xFE) semble être un décalage de la température des fumées : 36 retenu sur ce poêle après mesures, 26 signalé sur un autre ; notre poêle à air contient 48. 33023 lit 38, comme chez nous | [novalink-hardware#1](https://github.com/benbox69/novalink-hardware/issues/1) |
+| Idem, par le Navel 2.0 | **attention** : une écriture 16 bits (`BitData=16`) dans un registre 8 bits écrit aussi 0x00 à l'adresse suivante ; une mise à l'heure en 33021 (0x80FD) a effacé 33022 | [novalink-hardware#1](https://github.com/benbox69/novalink-hardware/issues/1) |
 
 ## Alarmes sur le X100 EVO (24/11/2026, poêle en état 9, plus de granulés)
 
