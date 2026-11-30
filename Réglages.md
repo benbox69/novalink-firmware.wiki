@@ -85,7 +85,7 @@ les quelques secondes.
 L'entité affiche ensuite ce que le poêle contient vraiment. Une écriture refusée ou ratée est expliquée dans le journal.
 
 Seules les adresses de vos entités `number` et `switch` peuvent être écrites, plus l'adresse de l'état du poêle, que la
-protection utilise pour l'arrêter. Les écritures libres ne sont possibles qu'avec `allow_custom_writes: true`.
+protection utilise pour l'arrêter, et le bouton [`acknowledge_alarm`](Entités#acknowledge_alarm) pour acquitter. Les écritures libres ne sont possibles qu'avec `allow_custom_writes: true`.
 Rien n'est écrit au démarrage de la carte.
 
 ## Adresses

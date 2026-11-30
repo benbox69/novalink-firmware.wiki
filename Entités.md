@@ -247,9 +247,29 @@ Ajoutez au moins une clé. Chaque clé accepte les
 
 - `memory_dump` : lit toute la RAM et l'EEPROM du poêle et les affiche dans le journal. Il n'écrit rien. `0x80` et
   `0xA0` sont affichés `--`.
+- `acknowledge_alarm` : acquitte une alarme du poêle, voir [ci-dessous](#acknowledge_alarm).
 - `custom` : une liste de boutons d'écriture libre. Demande `allow_custom_writes: true`. Obligatoires : `name`,
   `memory_location` (`ram` ou `eeprom`), `memory_address`, `value` (`0x00` à `0xFF`). La valeur est envoyée une fois et
   n'est pas relue.
+
+### `acknowledge_alarm`
+
+```yaml
+button:
+  - platform: novalink
+    acknowledge_alarm:
+      name: "Acknowledge alarm"
+```
+
+Il n'agit **que si le poêle est en alarme** (états 8, 9 et 10). La carte vérifie à nouveau l'état juste avant
+d'écrire. Elle écrit alors la valeur d'arrêt (`value_off` de l'interrupteur `stove`, `0x06` par défaut) à l'adresse de
+l'état du poêle. La valeur n'est pas relue. Hors alarme, rien n'est écrit et un avertissement va dans le journal.
+
+Il n'a pas besoin de `allow_custom_writes`. ESPHome le refuse avec `read_only: true`.
+
+> 🚧 Sur le X100 EVO, cette même écriture a acquitté une alarme (état 9, allumage raté) le 30/11/2026 : l'état est passé
+> à 0. Elle a été envoyée avec un bouton libre : le bouton `acknowledge_alarm` lui-même n'a **pas** encore été essayé
+> sur un vrai poêle. Non testé avec `board: generic`.
 
 ## Action `novalink.write`
 

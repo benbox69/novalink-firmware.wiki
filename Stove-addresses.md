@@ -49,6 +49,9 @@ Alarm of 2026-11-24 (out of pellets according to the owner, display not read): f
 4 until 17:11:36 (46-49 °C), then 8, then 9 at 17:15:49, still 9 an hour later. The code alone does not give the cause.
 Possible reading, not checked: 8 = alarm and shutdown in progress, 9 = alarm to be acknowledged.
 
+On 30 November 2026, after a failed ignition (state 9), writing 0x06 to RAM 0x21 acknowledged the alarm: state 0, and
+the display showed ETEINT (off). See the [`acknowledge_alarm`](Entities#acknowledge_alarm) button.
+
 ## Addresses never to write
 
 | Board | Address | What happened |

@@ -50,6 +50,9 @@ Alarme du 24/11/2026 (plus de granulés selon le propriétaire, écran non lu) :
 (107 °C), état 4 jusqu'à 17:11:36 (46-49 °C), puis 8, puis 9 à 17:15:49, toujours 9 une heure plus tard. Le code seul ne
 donne pas la cause. Lecture possible, non vérifiée : 8 = alarme et arrêt en cours, 9 = alarme à acquitter.
 
+Le 30/11/2026, après un allumage raté (état 9), écrire 0x06 en RAM 0x21 a acquitté l'alarme : état 0, et l'écran
+affichait ETEINT. Voir le bouton [`acknowledge_alarm`](Entités#acknowledge_alarm).
+
 ## Adresses à ne jamais écrire
 
 | Carte | Adresse | Ce qui s'est passé |

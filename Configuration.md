@@ -81,7 +81,7 @@ On and off commands go to the RAM of the stove. They are not limited.
 The entity then shows what the stove really holds. A refused or failed write is explained in the log.
 
 Only the addresses of your `number` and `switch` entities can be written, plus the stove state address, used by the
-protection to stop the stove. Free writes are possible only with `allow_custom_writes: true`.
+protection to stop the stove and by the [`acknowledge_alarm`](Entities#acknowledge_alarm) button. Free writes are possible only with `allow_custom_writes: true`.
 Nothing is written when the board starts.
 
 ## Addresses

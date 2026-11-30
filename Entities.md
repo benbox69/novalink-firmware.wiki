@@ -238,8 +238,28 @@ Add at least one key. Each key takes the usual [button options](https://esphome.
 
 - `memory_dump`: reads the whole RAM and EEPROM of the stove and prints them in the log. It writes nothing.
   `0x80` and `0xA0` are shown as `--`.
+- `acknowledge_alarm`: acknowledges an alarm of the stove, see [below](#acknowledge_alarm).
 - `custom`: a list of free write buttons. Needs `allow_custom_writes: true`. Required: `name`, `memory_location`
   (`ram` or `eeprom`), `memory_address`, `value` (`0x00` to `0xFF`). The value is sent once and not read back.
+
+### `acknowledge_alarm`
+
+```yaml
+button:
+  - platform: novalink
+    acknowledge_alarm:
+      name: "Acknowledge alarm"
+```
+
+It acts **only while the stove is in alarm** (states 8, 9 and 10). The board checks the state again just before the
+write. It then writes the off value (`value_off` of the `stove` switch, `0x06` by default) to the stove state address.
+The value is not read back. Outside an alarm, nothing is written and a warning goes to the log.
+
+It does not need `allow_custom_writes`. ESPHome refuses it with `read_only: true`.
+
+> 🚧 On the X100 EVO, this same write acknowledged an alarm (state 9, failed ignition) on 30 November 2026: the state
+> went to 0. It was sent with a custom button: the `acknowledge_alarm` button itself has **not** been tried on a real
+> stove yet. Not tested with `board: generic`.
 
 ## `novalink.write` action
 
