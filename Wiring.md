@@ -22,8 +22,8 @@ on the SERIAL port of any real stove yet.
 The [NovaLink board](https://github.com/benbox69/novalink) is an ESP32-C3 SuperMini with an isolator between the ESP
 and the stove. Its schematic, pinout and connectors are described in its repository.
 
-> 🚧 One V1.1 board runs on an X100 EVO since 2026-11-26: reads checked, writes not tried yet. The earlier stove tests
-> were done with a hand-made interface.
+> 🚧 One V1.1 board is the only interface on an X100 EVO since the evening of 26 November 2026. See
+> [what was tested](Protection#what-was-tested).
 
 | Function | Pin |
 |---|---|

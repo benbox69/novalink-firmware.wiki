@@ -108,6 +108,21 @@ novalink:
 
 ## Ce qui a été testé
 
-Tout ce qui précède est testé sur ordinateur avec un faux poêle. Sur un vrai poêle, la carte a arrêté le poêle une fois,
-exprès (intégration perdue) ; l'armement conservé après une coupure de courant et le contact TERM n'ont **pas** encore
-été essayés.
+La protection est testée sur ordinateur avec un faux poêle. Sur le X100 EVO :
+
+- **Arrêt par la carte :** vu une fois, exprès (intégration perdue, `fallback: stop`, 26/11/2026, interface faite
+  maison).
+- **Consigne de repli :** avec la carte NovaLink V1.1, `last_protection` a affiché `Fallback setpoint: NovaLink lost` les
+  29 et 30/11/2026. La consigne écrite et la réaction du poêle n'ont pas été vérifiées.
+- **Jamais vus :** l'arrêt à la température maximale, l'arrêt pour sonde perdue, l'armement conservé après une coupure de
+  courant et l'ouverture du contact TERM.
+
+Autres observations avec la carte V1.1 :
+
+- **Lectures :** vérifiées par rapport au poêle.
+- **Écritures EEPROM :** le compteur `eeprom_writes` a augmenté chaque jour depuis le 26/11. On ne sait pas quelle entité
+  a envoyé chaque écriture.
+- **Alarme :** elle a été acquittée le 30/11 en écrivant `0x06` avec un bouton libre. Le bouton
+  [`acknowledge_alarm`](Entités#acknowledge_alarm) lui-même n'a pas été essayé.
+- **Cycles de chauffe :** beaucoup ont été vus depuis le 27/11. On ne sait pas si c'est la carte ou le poêle qui les a
+  lancés et arrêtés.

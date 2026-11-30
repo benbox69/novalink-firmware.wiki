@@ -103,5 +103,21 @@ novalink:
 
 ## What was tested
 
-Everything above is tested on a computer with a fake stove. On a real stove, the board stopped the stove once on purpose
-(integration lost); the arming kept after a power cut and the TERM contact have **not** been tried yet.
+The protection is tested on a computer with a fake stove. On the X100 EVO:
+
+- **Stop by the board:** seen once, on purpose (integration lost, `fallback: stop`, 26 November 2026, hand-made
+  interface).
+- **Fallback setpoint:** with the NovaLink V1.1 board, `last_protection` showed `Fallback setpoint: NovaLink lost` on 29
+  and 30 November 2026. The setpoint written and the reaction of the stove were not checked.
+- **Never seen:** the stop at the maximum temperature, the stop for a lost probe, the arming kept after a power cut and
+  the opening of the TERM contact.
+
+Other observations with the V1.1 board:
+
+- **Reads:** checked against the stove.
+- **EEPROM writes:** the `eeprom_writes` counter went up every day since 26 November. Which entity sent each write is not
+  known.
+- **Alarm:** it was acknowledged on 30 November by writing `0x06` with a custom button. The
+  [`acknowledge_alarm`](Entities#acknowledge_alarm) button itself has not been tried.
+- **Heating cycles:** many were seen since 27 November. It is not known whether the board or the stove started and
+  stopped them.

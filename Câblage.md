@@ -22,8 +22,8 @@ essayé sur le port SERIAL d'aucun vrai poêle.
 La [carte NovaLink](https://github.com/benbox69/novalink) est un ESP32-C3 SuperMini avec un isolateur entre l'ESP et le
 poêle. Son schéma, son brochage et ses connecteurs sont décrits dans son dépôt.
 
-> 🚧 Une carte V1.1 fonctionne sur un X100 EVO depuis le 26/11/2026 : lectures vérifiées, écritures pas encore essayées.
-> Les essais précédents sur le poêle ont été faits avec une interface faite maison.
+> 🚧 Une carte V1.1 est la seule interface sur un X100 EVO depuis le 26/11/2026 au soir. Voir
+> [ce qui a été testé](Protection-du-poêle#ce-qui-a-été-testé).
 
 | Fonction | Broche |
 |---|---|

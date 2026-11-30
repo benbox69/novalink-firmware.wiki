@@ -5,9 +5,10 @@ avec une protection qui fonctionne dans la carte elle-même. Il est fait pour la
 [carte NovaLink](https://github.com/benbox69/novalink), et peut servir avec d'autres cartes ESP et d'autres interfaces
 vers le poêle. Une intégration Home Assistant (thermostat et plus) est à venir. Le composant fonctionne sans elle.
 
-> 🚧 **Travail en cours.** Testé sur ordinateur et sur **un seul poêle** (Micronova X100 EVO, port NAVEL INSIDE) avec
-> une interface faite maison, puis avec la carte NovaLink V1.1 (lecture seule pour l'instant). La protection a arrêté le
-> poêle une fois, exprès (intégration perdue) ; ses autres cas ne sont jamais arrivés sur un vrai poêle.
+> 🚧 **Travail en cours.** Testé sur ordinateur et sur **un seul poêle** (Micronova X100 EVO, port NAVEL INSIDE),
+> d'abord avec une interface faite maison, puis avec la carte NovaLink V1.1. Avec la carte, des écritures EEPROM, un
+> acquittement d'alarme et la consigne de repli ont été observés, sans être tous vérifiés en détail. Plusieurs cas de la
+> protection n'ont jamais été vus sur un vrai poêle. Voir [ce qui a été testé](Protection-du-poêle#ce-qui-a-été-testé).
 
 ## ⚠️ À lire d'abord
 
