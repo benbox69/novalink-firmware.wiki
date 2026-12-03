@@ -91,7 +91,7 @@ Add at least one key. Each key takes the usual [text sensor options](https://esp
 | `stove_state` | The state in words | yes | yes |
 | `alarm` | `None`, `Fumes probe`, `Out of pellets`, or `Code 0x..` for an unknown code | no | yes |
 | `display_text` | The text on the stove screen | no | yes |
-| `last_protection` | What the protection did last | yes | yes |
+| `last_protection` | What the protection did last, `None` when all is normal | yes | yes |
 
 `stove_state`, `alarm` and `display_text` take `memory_location`, `memory_address` and `update_interval` (`10s`,
 but `30s` for `display_text`).
@@ -107,6 +107,10 @@ display is also read each time the state changes.
 
 **Last protection:** `Stopped: maximum temperature`, `Stopped: NovaLink lost`, `Stopped: NovaLink and probe lost` or
 `Fallback setpoint: NovaLink lost`. It is published when it happens.
+It shows `None` at boot, and goes back to `None` once everything is normal again (checked every 15 seconds): the stove
+probe is known and under the maximum temperature, and, when the board watches the integration (armed, and
+`protection_without_novalink` on), the integration reports again. The event stays in the log and in the Home Assistant
+history.
 
 When the stove no longer answers, `stove_state`, `alarm` and `display_text` show `unknown`. Sensors and numbers become
 unknown too.

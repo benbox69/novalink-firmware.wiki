@@ -97,7 +97,7 @@ Ajoutez au moins une clé. Chaque clé accepte les
 | `stove_state` | L'état en toutes lettres | oui | oui |
 | `alarm` | `None`, `Fumes probe`, `Out of pellets`, ou `Code 0x..` pour un code inconnu | non | oui |
 | `display_text` | Le texte affiché sur l'écran du poêle | non | oui |
-| `last_protection` | La dernière action de la protection | oui | oui |
+| `last_protection` | La dernière action de la protection, `None` quand tout est normal | oui | oui |
 
 `stove_state`, `alarm` et `display_text` acceptent `memory_location`, `memory_address` et `update_interval` (`10s`,
 mais `30s` pour `display_text`).
@@ -113,6 +113,10 @@ les messages avec ` / `. L'option `window` (`5s` par défaut) fixe la durée de 
 
 **Dernière protection :** `Stopped: maximum temperature`, `Stopped: NovaLink lost`,
 `Stopped: NovaLink and probe lost` ou `Fallback setpoint: NovaLink lost`. Publié au moment où cela arrive.
+Il affiche `None` au démarrage, et revient à `None` quand tout est de nouveau normal (contrôle toutes les 15 secondes) :
+la sonde du poêle est connue et sous la température maximale, et, quand la carte surveille l'intégration (armée, et
+`protection_without_novalink` allumé), l'intégration se manifeste de nouveau. L'événement reste dans le journal et dans
+l'historique de Home Assistant.
 
 Quand le poêle ne répond plus, `stove_state`, `alarm` et `display_text` affichent `unknown`. Les capteurs et les nombres
 deviennent inconnus aussi.
