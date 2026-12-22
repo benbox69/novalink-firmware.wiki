@@ -1,7 +1,9 @@
 🇬🇧 [English version](Web-page)
 
-La carte peut servir une page du poêle, avec le serveur web d'ESPHome. **Pas encore essayée sur une vraie carte** : elle
-n'a été vérifiée que contre une fausse carte sur ordinateur.
+La carte peut servir une page du poêle, avec le serveur web d'ESPHome.
+
+> 🚧 Une version précédente de la page tourne sur une carte NovaLink V1.1 et fonctionne, selon son utilisateur ; on ne
+> sait pas quels boutons ont été essayés. La présentation actuelle n'a été vérifiée que contre un faux poêle.
 
 ## L'activer
 
@@ -27,11 +29,18 @@ autre puce qu'un ESP32.
 
 ## Vue simple
 
-En français ou en anglais, selon le navigateur. Elle montre un dessin du poêle, une phrase sur son état, et :
+En français ou en anglais, selon le navigateur. Le thème clair ou sombre suit l'appareil ; un ordinateur affiche deux
+colonnes. Elle montre un dessin du poêle, une phrase sur son état, et :
 
-- un bouton : allumer, éteindre ou acquitter l'alarme, avec une confirmation Oui/Non ;
-- la consigne, avec − et + ;
+- un bouton : allumer, éteindre ou acquitter l'alarme ;
+- la température voulue : choisissez-la avec − et +, puis appuyez sur **Enregistrer**. Il y a une écriture EEPROM par
+  enregistrement, et non une par degré ;
 - le niveau de puissance, P1 à P5.
+
+Allumer, éteindre, acquitter et changer la puissance demandent Oui/Non. Enregistrer la température ne le demande pas.
+
+En alarme, la page dit quoi faire. Sur le X100 EVO, elle lit la cause dans le registre d'alarme (capteur `alarm_code`) :
+plus de granulés ou sonde des fumées.
 
 Une commande n'apparaît que si son entité est dans votre configuration : l'interrupteur `stove`, le bouton
 `acknowledge_alarm`, les nombres `thermostat_setpoint` et `power_level`. Les actions passent par les mêmes entités et
@@ -40,6 +49,7 @@ garde-fous que Home Assistant ([limites EEPROM](Réglages#écritures-eeprom), `r
 ## Vue Pro
 
 Ajoutez `?pro` : `http://<nom de la carte>.local/novalink?pro`. Elle montre la liaison, l'état de la protection, les
-écritures EEPROM, un graphique des 6 dernières heures (fumées et ambiance), le journal en direct, et un tableau des 256
-valeurs de RAM et 256 d'EEPROM avec les adresses connues de la carte. Le bouton « Tout relire » fait une
-[lecture de la mémoire](Entités#boutons).
+écritures EEPROM, un graphique des 6 dernières heures (fumées et ambiance) avec une échelle de température, le journal en
+direct, et un tableau de la mémoire avec un onglet RAM et un onglet EEPROM. « Adresses connues seulement » est coché au
+départ : décochez-le pour voir les 256 valeurs. Le bouton « Tout relire » fait une
+[lecture de la mémoire](Entités#boutons), après une question Oui/Non.

@@ -1,7 +1,9 @@
 🇫🇷 [Version française](Page-web)
 
-The board can serve a stove page, with the web server of ESPHome. **Not tried on a real board yet**: it was checked
-against a fake board on a computer only.
+The board can serve a stove page, with the web server of ESPHome.
+
+> 🚧 An earlier version of the page runs on a NovaLink V1.1 board and works, according to its user; which buttons were
+> tried is not known. The present design has only been checked against a fake stove.
 
 ## Turn it on
 
@@ -27,11 +29,18 @@ another chip than an ESP32.
 
 ## Simple view
 
-French or English, from the browser. It shows a drawing of the stove, a sentence about its state, and:
+French or English, from the browser. Light or dark theme follows the device; a computer shows two columns. It shows a
+drawing of the stove, a sentence about its state, and:
 
-- one button: switch on, switch off or acknowledge the alarm, with a Yes/No confirmation;
-- the setpoint, with − and +;
+- one button: switch on, switch off or acknowledge the alarm;
+- the wanted temperature: choose it with − and +, then press **Save**. There is one EEPROM write per save, not one per
+  degree;
 - the power level, P1 to P5.
+
+Switching on or off, acknowledging and changing the power level ask Yes/No. Saving the temperature does not.
+
+In alarm, the page says what to do. On the X100 EVO it reads the cause from the alarm register (sensor `alarm_code`): out
+of pellets or fumes probe.
 
 A control appears only if its entity is in your configuration: the `stove` switch, the `acknowledge_alarm` button, the
 `thermostat_setpoint` and `power_level` numbers. Actions go through the same entities and guards as Home Assistant
@@ -40,5 +49,6 @@ A control appears only if its entity is in your configuration: the `stove` switc
 ## Pro view
 
 Add `?pro`: `http://<board name>.local/novalink?pro`. It shows the link, the protection state, the EEPROM writes, a chart
-of the last 6 hours (fumes and room), the live log, and a table of the 256 RAM and 256 EEPROM values with the known
-addresses of the board. The button "Read everything again" does a [memory dump](Entities#button).
+of the last 6 hours (fumes and room) with a temperature scale, the live log, and a memory table with a RAM and an EEPROM
+tab. "Known addresses only" is ticked at first: untick it to see all 256 values. The button "Read everything again" does a
+[memory dump](Entities#button), after a Yes/No question.
