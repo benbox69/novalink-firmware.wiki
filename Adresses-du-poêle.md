@@ -72,7 +72,7 @@ Seulement les adresses que le projet [GoempieK/micronova-pellet-stove-pi](https:
 | Code d'alarme | RAM 0x33 (0x88 = plus de granulés ou allumage raté) |
 | Allumage | RAM 0xE8 = 0x55 (l'interrupteur du poêle l'utilise, seulement si RAM 0x21 vaut 0) |
 
-Les autres adresses connues là-bas sont dans la vue Pro de la [page web](Page-web).
+Les autres adresses connues là-bas sont dans la vue avancée de la [page web](Page-web).
 
 ## Adresses à ne jamais écrire
 

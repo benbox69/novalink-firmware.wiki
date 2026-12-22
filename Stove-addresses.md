@@ -71,7 +71,7 @@ the addresses that the project [GoempieK/micronova-pellet-stove-pi](https://gith
 | Alarm code | RAM 0x33 (0x88 = out of pellets or failed ignition) |
 | Start | RAM 0xE8 = 0x55 (the stove switch uses it, only when RAM 0x21 reads 0) |
 
-Other addresses known there are listed in the Pro view of the [web page](Web-page).
+Other addresses known there are listed in the advanced view of the [web page](Web-page).
 
 ## Addresses never to write
 

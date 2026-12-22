@@ -46,9 +46,9 @@ Une commande n'apparaît que si son entité est dans votre configuration : l'int
 `acknowledge_alarm`, les nombres `thermostat_setpoint` et `power_level`. Les actions passent par les mêmes entités et
 garde-fous que Home Assistant ([limites EEPROM](Réglages#écritures-eeprom), `read_only`, contrôles d'état).
 
-## Vue Pro
+## Vue avancée
 
-Ouvrez-la avec le bouton **Pro** en haut de la page. Elle montre la liaison, l'état de la protection, les
+Ouvrez-la avec l'icône en haut à droite (deux curseurs) ; une croix ramène au poêle. Elle montre la liaison, l'état de la protection, les
 écritures EEPROM, un graphique des 6 dernières heures (fumées et ambiance) avec une échelle de température, le journal en
 direct, et un tableau de la mémoire avec un onglet RAM et un onglet EEPROM. « Adresses connues seulement » est coché au
 départ : décochez-le pour voir les 256 valeurs. Le bouton « Tout relire » fait une
