@@ -48,7 +48,7 @@ A control appears only if its entity is in your configuration: the `stove` switc
 
 ## Pro view
 
-Add `?pro`: `http://<board name>.local/novalink?pro`. It shows the link, the protection state, the EEPROM writes, a chart
+Open it with the **Pro** button at the top of the page. It shows the link, the protection state, the EEPROM writes, a chart
 of the last 6 hours (fumes and room) with a temperature scale, the live log, and a memory table with a RAM and an EEPROM
 tab. "Known addresses only" is ticked at first: untick it to see all 256 values. The button "Read everything again" does a
 [memory dump](Entities#button), after a Yes/No question.

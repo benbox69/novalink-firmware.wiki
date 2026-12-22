@@ -48,7 +48,7 @@ garde-fous que Home Assistant ([limites EEPROM](Réglages#écritures-eeprom), `r
 
 ## Vue Pro
 
-Ajoutez `?pro` : `http://<nom de la carte>.local/novalink?pro`. Elle montre la liaison, l'état de la protection, les
+Ouvrez-la avec le bouton **Pro** en haut de la page. Elle montre la liaison, l'état de la protection, les
 écritures EEPROM, un graphique des 6 dernières heures (fumées et ambiance) avec une échelle de température, le journal en
 direct, et un tableau de la mémoire avec un onglet RAM et un onglet EEPROM. « Adresses connues seulement » est coché au
 départ : décochez-le pour voir les 256 valeurs. Le bouton « Tout relire » fait une
