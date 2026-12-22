@@ -52,3 +52,15 @@ Open it with the icon at the top right (two sliders); a cross goes back to the s
 of the last 6 hours (fumes and room) with a temperature scale, the live log, and a memory table with a RAM and an EEPROM
 tab. "Known addresses only" is ticked at first: untick it to see all 256 values. The button "Read everything again" does a
 [memory dump](Entities#button), after a Yes/No question.
+
+### Download the memory (CSV)
+
+In the "Stove memory" card, **Download (CSV)** saves the RAM and EEPROM values to a file
+`novalink_<board>_<date>_<time>.csv`. The file is made in your browser from the last values read: nothing is sent to the
+stove.
+
+For the whole memory, press **Read everything again** first and wait about a minute. The card says how many of the 508
+readable addresses were read.
+
+Columns: `zone,address_hex,address_dec,value_dec,value_hex,meaning`. The file always has 512 rows. A value is empty when
+the address has not been read since the board started, and always for `0x80` and `0xA0`, which are never read.

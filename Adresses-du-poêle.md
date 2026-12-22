@@ -135,5 +135,5 @@ final), comparées à celle du 14/11/2026 en chauffe (0x80 et 0xA0 sautés).
 - **Non expliqué** : EEPROM 0x85, le « V » du premier « NORVEGIA », lit 0 dans les trois lectures du 24/11/2026.
 
 Votre carte n'est pas là ? Faites une lecture de la mémoire (bouton `memory_dump`, voir
-[Premier démarrage sur un nouveau poêle](Câblage#premier-démarrage-sur-un-nouveau-poêle)) et signalez-la dans une
+[Premier démarrage sur un nouveau poêle](Câblage#premier-démarrage-sur-un-nouveau-poêle)) (ou téléchargez le CSV depuis la [page web](Page-web#télécharger-la-mémoire-csv)) et signalez-la dans une
 *issue* GitHub, avec ce que l'écran du poêle affichait.

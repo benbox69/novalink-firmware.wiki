@@ -53,3 +53,16 @@ Ouvrez-la avec l'icône en haut à droite (deux curseurs) ; une croix ramène au
 direct, et un tableau de la mémoire avec un onglet RAM et un onglet EEPROM. « Adresses connues seulement » est coché au
 départ : décochez-le pour voir les 256 valeurs. Le bouton « Tout relire » fait une
 [lecture de la mémoire](Entités#boutons), après une question Oui/Non.
+
+### Télécharger la mémoire (CSV)
+
+Dans la carte « Mémoire du poêle », **Télécharger (CSV)** enregistre les valeurs de la RAM et de l'EEPROM dans un fichier
+`novalink_<carte>_<date>_<heure>.csv`. Le fichier est fabriqué par votre navigateur à partir des dernières valeurs lues :
+rien n'est envoyé au poêle.
+
+Pour la mémoire complète, appuyez d'abord sur **Tout relire** et attendez environ une minute. La carte indique combien
+des 508 adresses lisibles ont été lues.
+
+Colonnes : `zone,address_hex,address_dec,value_dec,value_hex,meaning`. Le fichier a toujours 512 lignes. Une valeur est
+vide quand l'adresse n'a pas été lue depuis le démarrage de la carte, et toujours pour `0x80` et `0xA0`, qui ne sont
+jamais lues.

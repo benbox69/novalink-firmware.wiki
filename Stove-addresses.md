@@ -132,4 +132,4 @@ Dumps made during the alarm (twice), and after the owner acknowledged it (final 
 - **Not explained**: EEPROM 0x85, the "V" of the first "NORVEGIA", reads 0 in the three dumps of 2026-11-24.
 
 Your board is missing? Take a memory dump (button `memory_dump`, see [First start on a new stove](Wiring#first-start-on-a-new-stove))
-and report it in a GitHub issue, with what the stove display showed.
+(or download the CSV from the [web page](Web-page#download-the-memory-csv)) and report it in a GitHub issue, with what the stove display showed.
