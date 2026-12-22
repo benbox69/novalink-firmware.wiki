@@ -15,4 +15,5 @@ be used with other ESP boards and stove interfaces.
 | [Entities](Entities) | Sensors, numbers, switches, buttons |
 | [Protection](Protection) | The safety net in the board |
 | [Free writes](Free-writes) | Writing any address (advanced) |
+| [Web page](Web-page) | The stove page served by the board |
 | [Stove addresses](Stove-addresses) | Address table and what proves it |

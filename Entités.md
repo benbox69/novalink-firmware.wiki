@@ -37,7 +37,7 @@ Ajoutez au moins une clé. Chaque clé accepte les
 | `alarm_code` | | registre d'alarme brut | non | oui |
 | `eeprom_writes` | | écritures EEPROM envoyées depuis le démarrage de la carte | oui | oui |
 
-« non » signifie que la carte n'a pas d'adresse connue : vous devez en donner une.
+« non » signifie que la carte n'a pas d'adresse connue : vous devez en donner une. `l023` a des adresses pour `room_temperature`, `fumes_temperature` (RAM 0x3E), `stove_power`, `state_code`, `fumes_fan_raw`, `fumes_fan_speed` (avec `rpm_offset: 250`), `thermostat_setpoint`, `power_level`, `brazier_cleaning` et `alarm_code`, et pour le texte `stove_state`. Pas pour les autres clés.
 
 - `rpm_offset` (seulement `fumes_fan_speed`) : de `0` à `255`, `0` par défaut.
 - Un code d'état supérieur à 10 est en général un parasite de communication. Il n'est affiché que s'il est lu deux fois
@@ -217,7 +217,7 @@ Ajoutez au moins une clé. Chaque clé accepte les
 
 | Option | Par défaut | Description |
 |---|---|---|
-| `value_on` | `0x01` | valeur écrite pour allumer |
+| `value_on` | `0x01` | valeur écrite pour allumer. Avec `board: l023` et sans `value_on`, l'allumage écrit `0x55` en RAM `0xE8`, comme le module Wi-Fi officiel. La vérification de l'état du poêle (éteint seulement) reste. |
 | `value_off` | `0x06` | valeur écrite pour arrêter, aussi utilisée par la protection |
 | `memory_location`, `memory_address` | selon la carte | adresse de l'état du poêle |
 | `update_interval` | `10s` | |

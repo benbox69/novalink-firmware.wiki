@@ -41,4 +41,5 @@ vers le poêle. Une intégration Home Assistant (thermostat et plus) est à veni
 | [Entités](Entités) | Capteurs, nombres, interrupteurs, boutons |
 | [Protection du poêle](Protection-du-poêle) | Le filet de sécurité dans la carte |
 | [Écritures libres](Écritures-libres) | Écrire à n'importe quelle adresse (avancé) |
+| [Page web](Page-web) | La page du poêle servie par la carte |
 | [Adresses du poêle](Adresses-du-poêle) | Table des adresses et ce qui les prouve |

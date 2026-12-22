@@ -52,6 +52,27 @@ Possible reading, not checked: 8 = alarm and shutdown in progress, 9 = alarm to 
 On 30 November 2026, after a failed ignition (state 9), writing 0x06 to RAM 0x21 acknowledged the alarm: state 0, and
 the display showed ETEINT (off). See the [`acknowledge_alarm`](Entities#acknowledge_alarm) button.
 
+## Micronova L023 (`board: l023`)
+
+Micronova L023 family (PL023-G01, for example Ravelli Flat 900), SERIAL port, 1200 baud 8N2. **Not tested by us.** Only
+the addresses that the project [GoempieK/micronova-pellet-stove-pi](https://github.com/GoempieK/micronova-pellet-stove-pi)
+(MIT licence) confirmed on their stove. Thanks to them.
+
+| Entity | Address |
+|---|---|
+| Room temperature | RAM 0x01, ÷ 2 °C (to compare with the stove panel) |
+| Fumes temperature | RAM 0x3E, °C |
+| Stove state | RAM 0x21 |
+| Stove power | RAM 0x34 |
+| Fumes fan | RAM 0x37, rpm = value × 10 + 250 |
+| Setpoint | EEPROM 0x7D |
+| Power level | EEPROM 0x7F |
+| Brazier cleaning | RAM 0x32 |
+| Alarm code | RAM 0x33 (0x88 = out of pellets or failed ignition) |
+| Start | RAM 0xE8 = 0x55 (the stove switch uses it, only when RAM 0x21 reads 0) |
+
+Other addresses known there are listed in the Pro view of the [web page](Web-page).
+
 ## Addresses never to write
 
 | Board | Address | What happened |

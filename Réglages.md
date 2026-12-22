@@ -44,7 +44,7 @@ novalink:
 | Option | Par défaut | Description |
 |---|---|---|
 | `port` | **obligatoire** | `navel_inside`, `serial` ou `custom`, voir [UART](#uart). |
-| `board` | `generic` | `generic` ou `x100_evo`, voir [Adresses](#adresses). |
+| `board` | `generic` | `generic`, `x100_evo` ou `l023`, voir [Adresses](#adresses). |
 | `id` | automatique | Utile seulement si vous faites référence au composant. |
 | `uart_id` | automatique | Utile seulement avec plusieurs bus UART. |
 | `read_only` | `false` | `true` : rien n'est jamais écrit dans le poêle. Utile pour un premier essai sur un poêle inconnu. La protection ne peut alors pas arrêter le poêle. Le contact TERM s'ouvre quand même. |
@@ -56,6 +56,7 @@ novalink:
 | `enable_rx_pin` | aucune | Broche de sortie pour les interfaces qui peuvent couper la réception. Elle est au niveau haut quand la carte envoie, puis au niveau bas pour écouter. |
 | `enable_rx_idle` | `true` | Seulement avec `enable_rx_pin`. `true` : la réception reste active entre deux échanges. `false` : elle est coupée entre les deux. |
 | `protection` | active | Voir [Protection du poêle](Protection-du-poêle). |
+| `web_page` | `false` | `true` : la carte sert une page du poêle, voir [Page web](Page-web). |
 
 ## Écritures EEPROM
 
@@ -93,6 +94,7 @@ Rien n'est écrit au démarrage de la carte.
 Un poêle range ses valeurs à des emplacements numérotés de sa mémoire. L'option `board` choisit la table d'adresses :
 
 - `x100_evo` : mesurées sur un Micronova X100 EVO.
+- `l023` : famille Micronova L023 (PL023-G01, par exemple Ravelli Flat 900, port SERIAL). Seulement les adresses confirmées par un autre projet, voir [Adresses du poêle](Adresses-du-poêle). **Non testé par nous**, pas sur une carte NovaLink.
 - `generic` : les adresses du composant `micronova` d'ESPHome. Nous ne les avons pas testées sur une vraie carte.
 
 La table complète est dans [Adresses du poêle](Adresses-du-poêle). Deux options changent l'adresse d'une entité :

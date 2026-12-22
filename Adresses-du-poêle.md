@@ -53,6 +53,27 @@ donne pas la cause. Lecture possible, non vérifiée : 8 = alarme et arrêt en c
 Le 30/11/2026, après un allumage raté (état 9), écrire 0x06 en RAM 0x21 a acquitté l'alarme : état 0, et l'écran
 affichait ETEINT. Voir le bouton [`acknowledge_alarm`](Entités#acknowledge_alarm).
 
+## Micronova L023 (`board: l023`)
+
+Famille Micronova L023 (PL023-G01, par exemple Ravelli Flat 900), port SERIAL, 1200 bauds 8N2. **Non testé par nous.**
+Seulement les adresses que le projet [GoempieK/micronova-pellet-stove-pi](https://github.com/GoempieK/micronova-pellet-stove-pi)
+(licence MIT) a confirmées sur son poêle. Merci à eux.
+
+| Entité | Adresse |
+|---|---|
+| Température ambiante | RAM 0x01, ÷ 2 °C (à comparer avec le panneau du poêle) |
+| Température des fumées | RAM 0x3E, °C |
+| État du poêle | RAM 0x21 |
+| Puissance du poêle | RAM 0x34 |
+| Extracteur de fumées | RAM 0x37, tr/min = valeur × 10 + 250 |
+| Consigne | EEPROM 0x7D |
+| Niveau de puissance | EEPROM 0x7F |
+| Nettoyage du brasier | RAM 0x32 |
+| Code d'alarme | RAM 0x33 (0x88 = plus de granulés ou allumage raté) |
+| Allumage | RAM 0xE8 = 0x55 (l'interrupteur du poêle l'utilise, seulement si RAM 0x21 vaut 0) |
+
+Les autres adresses connues là-bas sont dans la vue Pro de la [page web](Page-web).
+
 ## Adresses à ne jamais écrire
 
 | Carte | Adresse | Ce qui s'est passé |

@@ -42,7 +42,7 @@ novalink:
 | Option | Default | Description |
 |---|---|---|
 | `port` | **required** | `navel_inside`, `serial` or `custom`, see [UART](#uart). |
-| `board` | `generic` | `generic` or `x100_evo`, see [Addresses](#addresses). |
+| `board` | `generic` | `generic`, `x100_evo` or `l023`, see [Addresses](#addresses). |
 | `id` | automatic | Needed only if you refer to the component yourself. |
 | `uart_id` | automatic | Needed only with several UART buses. |
 | `read_only` | `false` | `true`: nothing is ever written to the stove. Good for a first test on an unknown stove. The protection cannot stop the stove then. The TERM contact still opens. |
@@ -54,6 +54,7 @@ novalink:
 | `enable_rx_pin` | none | Output pin for interfaces that can switch reception off. The pin is high while the board sends, then low to listen. |
 | `enable_rx_idle` | `true` | Only with `enable_rx_pin`. `true`: reception stays on between two exchanges. `false`: it is switched off between them. |
 | `protection` | on | See [Protection](Protection). |
+| `web_page` | `false` | `true`: the board serves a stove page, see [Web page](Web-page). |
 
 ### EEPROM writes
 
@@ -89,6 +90,7 @@ Nothing is written when the board starts.
 A stove stores its values in numbered places of its memory. The `board` option picks the table of addresses:
 
 - `x100_evo`: measured on a Micronova X100 EVO.
+- `l023`: Micronova L023 family (PL023-G01, for example Ravelli Flat 900, SERIAL port). Only the addresses confirmed by another project, see [Stove addresses](Stove-addresses). **Not tested by us**, not on a NovaLink board.
 - `generic`: the addresses of the ESPHome `micronova` component. They have not been tested by us on a real board.
 
 The full table is in [Stove addresses](Stove-addresses). Two options change the address of an entity:

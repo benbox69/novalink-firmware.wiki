@@ -34,7 +34,7 @@ Add at least one key. Each key takes the usual [sensor options](https://esphome.
 | `alarm_code` | | raw alarm register | no | yes |
 | `eeprom_writes` | | EEPROM writes sent since the board started | yes | yes |
 
-"no" means that the board has no known address: you must give one.
+"no" means that the board has no known address: you must give one. `l023` has addresses for `room_temperature`, `fumes_temperature` (RAM 0x3E), `stove_power`, `state_code`, `fumes_fan_raw`, `fumes_fan_speed` (use `rpm_offset: 250`), `thermostat_setpoint`, `power_level`, `brazier_cleaning` and `alarm_code`, and for the `stove_state` text. Not the other keys.
 
 - `rpm_offset` (only `fumes_fan_speed`): `0` to `255`, default `0`.
 - A state code above 10 is usually a communication glitch. It is shown only when read twice in a row.
@@ -209,7 +209,7 @@ Add at least one key. Each key takes the usual [switch options](https://esphome.
 
 | Option | Default | Description |
 |---|---|---|
-| `value_on` | `0x01` | value written to start |
+| `value_on` | `0x01` | value written to start. With `board: l023` and no `value_on`, the start is `0x55` written to RAM `0xE8`, as the official Wi-Fi module does. The check on the stove state (off only) stays. |
 | `value_off` | `0x06` | value written to stop, also used by the protection |
 | `memory_location`, `memory_address` | from the board | address of the stove state |
 | `update_interval` | `10s` | |

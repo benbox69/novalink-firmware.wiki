@@ -7,6 +7,7 @@
 - [Entities](Entities)
 - [Protection](Protection)
 - [Free writes](Free-writes)
+- [Web page](Web-page)
 - [Stove addresses](Stove-addresses)
 
 **🇫🇷 Français**
@@ -18,4 +19,5 @@
 - [Entités](Entités)
 - [Protection du poêle](Protection-du-poêle)
 - [Écritures libres](Écritures-libres)
+- [Page web](Page-web)
 - [Adresses du poêle](Adresses-du-poêle)
